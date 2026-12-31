@@ -184,8 +184,8 @@
       if (el.tagName === "NAV" || el.tagName === "FOOTER") tag = "both";
       else if (SHARED_IDS[id]) tag = "both";
       else {
-        if (id === "nb" || id === "db") seenB = true;
-        tag = (seenB || /^nb-/.test(id) || /^db-/.test(id) || /^sec-week-b/.test(id)) ? "B" : "A";
+        if (id === "nb" || id === "db" || id === "jb") seenB = true;
+        tag = (seenB || /^nb-/.test(id) || /^db-/.test(id) || /^jb-/.test(id) || /^sec-week-b/.test(id)) ? "B" : "A";
       }
       el.setAttribute("data-week", tag);
     });
@@ -246,6 +246,7 @@
       $("home-weeks-title").textContent = p.getAttribute("data-label");
       $("home-week-A").setAttribute("href", weekUrl(month, "A"));
       $("home-week-B").setAttribute("href", weekUrl(month, "B"));
+      $("home-week-B").style.display = month === "2027-01" ? "none" : "";
     }
     document.title = document.title.replace(/｜.*$/, "") + "｜主頁";
   }
@@ -284,6 +285,7 @@
     var label = $("month-current-label");
     if (label) label.textContent = panel.getAttribute("data-label") + "｜" + WEEK_NAME[week];
     document.querySelectorAll(".week-btn").forEach(function (b) {
+      if (b.getAttribute("data-w") === "B") b.hidden = month === "2027-01";
       var on = b.getAttribute("data-w") === week;
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
