@@ -171,7 +171,7 @@
 
   var WEEK_NAME = { A: "A週 查經", B: "B週 生命同行" };
   // 每月共用的經文段落（B 週的經文跳轉連結指向這裡），兩週都顯示
-  var SHARED_IDS = { "n-sec-1": true, "sec-scripture": true, "d-sec-1": true };
+  var SHARED_IDS = { "n-sec-1": true, "sec-scripture": true, "d-sec-1": true, "jm-sec-1": true, "j-sec-1": true };
 
   // 把 <main> 的每個直接子元素標記為 A／B／both
   function tagWeeks(panel) {
@@ -246,7 +246,7 @@
       $("home-weeks-title").textContent = p.getAttribute("data-label");
       $("home-week-A").setAttribute("href", weekUrl(month, "A"));
       $("home-week-B").setAttribute("href", weekUrl(month, "B"));
-      $("home-week-B").style.display = month === "2027-01" ? "none" : "";
+      
     }
     document.title = document.title.replace(/｜.*$/, "") + "｜主頁";
   }
@@ -285,7 +285,7 @@
     var label = $("month-current-label");
     if (label) label.textContent = panel.getAttribute("data-label") + "｜" + WEEK_NAME[week];
     document.querySelectorAll(".week-btn").forEach(function (b) {
-      if (b.getAttribute("data-w") === "B") b.hidden = month === "2027-01";
+      
       var on = b.getAttribute("data-w") === week;
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
